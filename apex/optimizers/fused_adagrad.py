@@ -59,7 +59,8 @@ class FusedAdagrad(torch.optim.Optimizer):
             import amp_C
 
             # Skip buffer
-            self._dummy_overflow_buf = torch.cuda.IntTensor([0])
+            device = self.param_groups[0]["params"][0].device
+            self._dummy_overflow_buf = torch.tensor([0], dtype=torch.int, device=device)
             self.multi_tensor_adagrad = amp_C.multi_tensor_adagrad
         else:
             raise RuntimeError("apex.optimizers.FusedAdagrad requires cuda extensions")
